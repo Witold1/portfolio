@@ -1,6 +1,6 @@
 'use client';
 
-import { useLayoutEffect, useRef, useState } from 'react';
+import { Fragment, useLayoutEffect, useMemo, useRef, useState } from 'react';
 
 const BUZZWORDS = [
   { text: 'ROI', size: '1.85rem', weight: 700 },
@@ -63,11 +63,45 @@ function overlaps(a, b, pad) {
   );
 }
 
-function placeBuzzwords(containerW, containerH) {
+const DEFAULT_STAGES = [
+  {
+    kicker: 'Get and set data',
+    title: 'Raw sources',
+    chips: ['Databases', 'Excel spreadsheets', 'CSV and JSON exports', 'APIs', 'Google Sheets'],
+  },
+  {
+    kicker: 'Transform',
+    title: 'Automated workflows',
+    chips: ['Python and Low-Code pipelines', 'Custom scripts and modules', 'Scheduled automations'],
+  },
+  {
+    kicker: 'Deliver value',
+    title: 'Products for people',
+    chips: [
+      'Production-ready visualizations',
+      'Web reports and dashboards',
+      'Reliable recurring delivery',
+    ],
+  },
+];
+
+function cloudWordDefs(cloudWords) {
+  const texts = (Array.isArray(cloudWords) ? cloudWords : [])
+    .map((word) => (typeof word === 'string' ? word.trim() : ''))
+    .filter(Boolean);
+  if (!texts.length) return BUZZWORDS;
+  return texts.map((text, i) => ({
+    text,
+    size: BUZZWORDS[i % BUZZWORDS.length]?.size || '1rem',
+    weight: BUZZWORDS[i % BUZZWORDS.length]?.weight || 500,
+  }));
+}
+
+function placeBuzzwords(containerW, containerH, wordList) {
   const width = Math.max(containerW, 320);
   const height = Math.max(containerH, 220);
 
-  const ordered = [...BUZZWORDS].sort(
+  const ordered = [...wordList].sort(
     (a, b) => remToPx(b.size) * b.text.length - remToPx(a.size) * a.text.length
   );
 
@@ -137,19 +171,34 @@ function placeBuzzwords(containerW, containerH) {
  * Decorative buzzword cloud sits behind the flow (aria-hidden);
  * positions shuffle on each client load without overlap when possible.
  */
-export default function HomePipeline() {
+export default function HomePipeline({ cloudWords = null, stages = null, tinaField = undefined }) {
   const shellRef = useRef(null);
+  const placedSize = useRef({ w: 0, h: 0 });
   const [words, setWords] = useState(null);
+  const cloudKey = Array.isArray(cloudWords) ? cloudWords.join('\0') : ''
+  const wordList = useMemo(() => cloudWordDefs(cloudWords), [cloudKey])
+  const stageList =
+    Array.isArray(stages) && stages.length ? stages.filter((s) => s?.title || s?.kicker) : DEFAULT_STAGES
 
   useLayoutEffect(() => {
     const shell = shellRef.current;
-    if (!shell) return;
-    const { width, height } = shell.getBoundingClientRect();
-    setWords(placeBuzzwords(width, height));
-  }, []);
+    if (!shell) return undefined;
+    placedSize.current = { w: 0, h: 0 };
+    const place = () => {
+      const { width, height } = shell.getBoundingClientRect();
+      const prev = placedSize.current;
+      if (prev.w && Math.abs(width - prev.w) < 48 && Math.abs(height - prev.h) < 48) return;
+      placedSize.current = { w: width, h: height };
+      setWords(placeBuzzwords(width, height, wordList));
+    };
+    place();
+    const observer = new ResizeObserver(place);
+    observer.observe(shell);
+    return () => observer.disconnect();
+  }, [wordList]);
 
   return (
-    <div ref={shellRef} className="content-rail pipeline-flow-shell" role="presentation">
+    <div ref={shellRef} className="content-rail pipeline-flow-shell" role="presentation" data-tina-field={tinaField}>
       <div
         className={`pipeline-wordcloud${words ? ' pipeline-wordcloud--ready' : ''}`}
         aria-hidden="true"
@@ -172,47 +221,29 @@ export default function HomePipeline() {
       </div>
 
       <div className="pipeline-flow-grid">
-        <article className="flow-node">
-          <p className="flow-kicker">Get and set data</p>
-          <h3>Raw sources</h3>
-          <div className="flow-chip-list">
-            <span className="flow-chip">Databases</span>
-            <span className="flow-chip">Excel spreadsheets</span>
-            <span className="flow-chip">CSV and JSON exports</span>
-            <span className="flow-chip">APIs</span>
-            <span className="flow-chip">Google Sheets</span>
-          </div>
-        </article>
-
-        <div className="flow-connector" aria-hidden="true">
-          <span className="flow-track" />
-          <span className="flow-dot" />
-        </div>
-
-        <article className="flow-node">
-          <p className="flow-kicker">Transform</p>
-          <h3>Automated workflows</h3>
-          <div className="flow-chip-list">
-            <span className="flow-chip">Python and Low-Code pipelines</span>
-            <span className="flow-chip">Custom scripts and modules</span>
-            <span className="flow-chip">Scheduled automations</span>
-          </div>
-        </article>
-
-        <div className="flow-connector" aria-hidden="true">
-          <span className="flow-track" />
-          <span className="flow-dot" />
-        </div>
-
-        <article className="flow-node">
-          <p className="flow-kicker">Deliver value</p>
-          <h3>Products for people</h3>
-          <div className="flow-chip-list">
-            <span className="flow-chip">Production-ready visualizations</span>
-            <span className="flow-chip">Web reports and dashboards</span>
-            <span className="flow-chip">Reliable recurring delivery</span>
-          </div>
-        </article>
+        {stageList.map((stage, index) => (
+          <Fragment key={`${stage.title || stage.kicker || 'stage'}-${index}`}>
+            {index > 0 ? (
+              <div className="flow-connector" aria-hidden="true">
+                <span className="flow-track" />
+                <span className="flow-dot" />
+              </div>
+            ) : null}
+            <article className="flow-node">
+              {stage.kicker ? <p className="flow-kicker">{stage.kicker}</p> : null}
+              {stage.title ? <h3>{stage.title}</h3> : null}
+              {Array.isArray(stage.chips) && stage.chips.length ? (
+                <div className="flow-chip-list">
+                  {stage.chips.filter(Boolean).map((chip) => (
+                    <span key={chip} className="flow-chip">
+                      {chip}
+                    </span>
+                  ))}
+                </div>
+              ) : null}
+            </article>
+          </Fragment>
+        ))}
       </div>
     </div>
   );

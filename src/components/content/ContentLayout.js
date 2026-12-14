@@ -9,6 +9,7 @@ export default function ContentLayout({
   parentLink = null,
   children,
   className = '',
+  tinaFields = null,
 }) {
   return (
     <div className={`flex-grow py-8 ${className}`}>
@@ -22,12 +23,18 @@ export default function ContentLayout({
           </p>
         ) : null}
         {typeof title === 'string' || typeof title === 'number' ? (
-          <h1 className="content-title">{title}</h1>
+          <h1 className="content-title" data-tina-field={tinaFields?.title}>
+            {title}
+          </h1>
         ) : (
           title
         )}
-        {subtitle ? <p className="content-subtitle">{subtitle}</p> : null}
-        <ContentMetaPanel metaLine={metaLine} tags={tags} />
+        {subtitle ? (
+          <p className="content-subtitle" data-tina-field={tinaFields?.subtitle}>
+            {subtitle}
+          </p>
+        ) : null}
+        <ContentMetaPanel metaLine={metaLine} tags={tags} tinaFields={tinaFields} />
         <div className="mdx-article-body text-gray-800 dark:text-gray-200">{children}</div>
       </article>
     </div>

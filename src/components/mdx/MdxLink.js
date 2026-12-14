@@ -6,14 +6,21 @@ function joinClasses(...classes) {
   return classes.filter(Boolean).join(' ');
 }
 
-export default function MdxLink({ href = '', className = '', children, ...rest }) {
+export default function MdxLink({
+  href = '',
+  className = '',
+  class: classAttr,
+  children,
+  ...rest
+}) {
   const external = isExternalUrl(href);
   const brand = getLinkBrand(href);
   const mergedClassName = joinClasses(
     'mdx-link',
     external ? 'mdx-link--external' : 'mdx-link--internal',
     brand ? `mdx-link--${brand.modifier}` : '',
-    className
+    className,
+    classAttr,
   );
 
   const body = (

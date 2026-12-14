@@ -6,7 +6,7 @@
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind-CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-dev%20and%20prod%20envs-2496ED?style=flat-square&logo=docker&logoColor=white)
 [![GitHub Pages](https://img.shields.io/badge/Host-GitHub%20Pages-222222?style=flat-square&logo=github&logoColor=white)](https://github.com/Witold1/portfolio/tree/master/content)<br>
-![CMS](https://img.shields.io/badge/CMS-MDX%20and%20YAML%20based-1B1F24?style=flat-square)
+![CMS](https://img.shields.io/badge/CMS-Tina%20local%20%2B%20MDX%2FYAML-1B1F24?style=flat-square)
 [![Media CMS](https://img.shields.io/badge/Media%20CMS-GitHub%20and%20GitHub%20Actions-1B1F24?style=flat-square)](https://github.com/Witold1/witold1-blog-assets)<br>
 ![Status](https://img.shields.io/badge/Status-wip-orange?style=flat-square)
 ![AI Assistance](https://img.shields.io/badge/AI--Assistance-high-informational?style=flat-square)
@@ -36,7 +36,9 @@ Visualizations are one YAML file per item in `content/gallery/items/`:
 
 - Light, dark, or system theme with responsive navigation
 - Open Graph titles in the form `… - Witold's Data Consulting`
-- `/admin` page for local-only prefs: show hidden content, toggle a debug panel, pick date calendar style
+- **TinaCMS** (local): edit blog/project MDX at `/portfolio/admin/index.html` (`npm run dev` only; not on static Pages)
+- `/settings/` for local-only browser settings: show hidden content, toggle a debug panel, pick date calendar style
+- Static GitHub Pages deploy unchanged (`npm run build` → `output: 'export'`)
 
 ### Build and deploy
 
@@ -63,18 +65,33 @@ Media files are not stored in this repo. Set `mediaBaseUrl` in `content/config/g
 - `/projects/[...slug]` — Project write-up
 - `/gallery` — Visualization gallery
 - `/sitemap` — HTML sitemap
-- `/admin` — Local browser preferences (not indexed)
-- Missing URLs → `src/pages/404.js` → `out/404.html`
+- `/admin/index.html` — Tina dashboard (local `npm run dev` only; not on static Pages)
+- `/settings/` — Local browser settings (not indexed)
+- Missing URLs → `src/app/not-found.js` → `out/404.html`
 
 ## Setup
 
 Ensure Docker Desktop is installed and running.
 
-**Development** (live reload via `next dev`):
+**Requirements:** Node.js 22+ (Tina local datalayer). Prefer Docker.
+
+**Development** (Tina admin + Next live reload via Docker):
 
 ```bash
 docker compose -f docker/docker-compose.dev.yml up --build
+# site:  http://localhost:3000/portfolio/
+# admin: http://localhost:3000/portfolio/admin/index.html
 ```
+
+If `node_modules` was built under another Node major, recreate the volume:
+
+```bash
+docker compose -f docker/docker-compose.dev.yml down
+docker volume rm my-next-app-dev_node_modules
+docker compose -f docker/docker-compose.dev.yml up --build
+```
+
+Host Node works too (`npm run dev`) if you have Node 22+ installed, but Docker remains the supported path.
 
 **Production preview** (static export served by Nginx — rebuild after changes):
 
@@ -122,5 +139,5 @@ Live site: [https://witold1.github.io/portfolio/](https://witold1.github.io/port
 - **CSS missing:** verify `tailwind.config.js`, `postcss.config.js`, and `out/_next/static/css/`.
 - **Images missing:** `src` in `content/gallery/items/*.yaml` should be CDN-relative keys; check `content/config/gallery-settings.json` / `NEXT_PUBLIC_MEDIA_BASE_URL`.
 - **Theme:** stored preference vs system; `dark` class should toggle on `<html>`.
-- **Duplicate footer:** only `src/pages/_app.js` should render `<Footer />`.
-- **Build errors on projects:** `src/pages/projects/[...slug].js` `getStaticPaths` / `getStaticProps` must match files under `content/projects/`.
+- **Duplicate footer:** only `SiteShell` (from `src/app/layout.tsx`) should render `<Footer />`.
+- **Build errors on projects:** App Router `src/app/(site)/projects/[...slug]/page.js` must match files under `content/projects/`.

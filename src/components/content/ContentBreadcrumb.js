@@ -35,11 +35,21 @@ export default function ContentBreadcrumb({ items }) {
           return (
             <li key={`${i}-${item.href || display}`} className="content-breadcrumb-item">
               {isLast ? (
-                <span className="content-breadcrumb-current" aria-current="page" title={titleAttr}>
+                <span
+                  className="content-breadcrumb-current"
+                  aria-current="page"
+                  title={titleAttr}
+                  data-tina-field={item.tinaField}
+                >
                   {display}
                 </span>
               ) : (
-                <Link href={item.href} className="content-breadcrumb-link" title={titleAttr}>
+                <Link
+                  href={item.href}
+                  className="content-breadcrumb-link"
+                  title={titleAttr}
+                  data-tina-field={item.tinaField}
+                >
                   {display}
                 </Link>
               )}

@@ -8,13 +8,19 @@ services:
       dockerfile: docker/Dockerfile.dev
     ports:
       - "3000:3000"
+      # Tina GraphQL (local mode)
+      - "4001:4001"
     volumes:
       - ../:/app
+      - ../../witold1-portfolio-assets:/assets
       - node_modules:/app/node_modules
       - npm_cache:/root/.npm
     environment:
       - NODE_ENV=development
       - WATCHPACK_POLLING=true
+      - TINA_PUBLIC_IS_LOCAL=true
+      - ASSETS_REPO_ROOT=/assets
+
 
 volumes:
   node_modules:

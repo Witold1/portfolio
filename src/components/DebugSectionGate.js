@@ -1,7 +1,9 @@
 'use client';
 
-import DebugSection from './DebugSection';
+import dynamic from 'next/dynamic';
 import { useAdminPrefs } from './admin/AdminPrefsProvider';
+
+const DebugSection = dynamic(() => import('./DebugSection'));
 
 export default function DebugSectionGate() {
   const { debugPanelEnabled } = useAdminPrefs();

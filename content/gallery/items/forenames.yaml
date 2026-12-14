@@ -1,7 +1,6 @@
 title: Forenames of the World
 subtitle: Regional forename wordcloud maps
-created: 2024-06-01
-
+created: "2024-06-01"
 series: surnames
 categories: [cartography]
 tags: [forenames, wordcloud, demography]
@@ -20,4 +19,5 @@ slides:
   - src: blogposts/project-surnames/forenames/forenames--balkan-peninsula-merged.webp
     alt: Forenames of the Balkan Peninsula
 
-link: /projects/project-surnames-navigator
+link:
+  - /projects/project-surnames-navigator

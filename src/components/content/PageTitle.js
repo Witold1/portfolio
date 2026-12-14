@@ -21,7 +21,7 @@ export function PageTitleProvider({ fallbackTitle, children }) {
 }
 
 /** Renders frontmatter title, or the MDX-configured rotating title when present. */
-export function PageTitle() {
+export function PageTitle({ tinaTitleField } = {}) {
   const ctx = useContext(PageTitleValueContext);
   const fallbackTitle = ctx?.fallbackTitle;
   const rotate = ctx?.rotate;
@@ -32,12 +32,17 @@ export function PageTitle() {
         variants={rotate.variants}
         intervalMs={rotate.intervalMs}
         fadeMs={rotate.fadeMs}
+        data-tina-field={tinaTitleField}
       />
     );
   }
 
   if (fallbackTitle == null || fallbackTitle === '') return null;
-  return <h1 className="content-title">{fallbackTitle}</h1>;
+  return (
+    <h1 className="content-title" data-tina-field={tinaTitleField}>
+      {fallbackTitle}
+    </h1>
+  );
 }
 
 /**

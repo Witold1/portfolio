@@ -2,7 +2,6 @@
 
 import { useCallback, useMemo, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/router';
 import ContentLayoutToolbar from '../content/ContentLayoutToolbar';
 import GalleryGrid from '../gallery/GalleryGrid';
 import GalleryLightbox from '../gallery/GalleryLightbox';
@@ -13,7 +12,8 @@ import {
 } from '../../lib/gallery';
 import { isExternalUrl } from '../../lib/isExternalUrl';
 
-function navigateFromTile(href, router) {
+/** Router-free navigation so AssetsGrid works under App Router + Tina iframe. */
+function navigateFromTile(href) {
   if (!href || href === '#') return;
   const s = String(href);
   if (isExternalUrl(s)) {
@@ -24,7 +24,9 @@ function navigateFromTile(href, router) {
     window.open(s, '_blank', 'noopener,noreferrer');
     return;
   }
-  router.push(s);
+  const base = process.env.NEXT_PUBLIC_BASE_PATH || '';
+  const path = s.startsWith('/') ? `${base}${s}` : s;
+  window.location.assign(path);
 }
 
 /** `@param {'navigate'|'lightbox'} onClick` — tile click behavior. */
@@ -56,7 +58,6 @@ export default function AssetsGrid({
   /** Initial layout: `grid` (media tiles) or `list` (titles only). */
   defaultView = 'grid',
 }) {
-  const router = useRouter();
   const clickAction = normalizeOnClick(onClick);
   const sizeMode = normalizeSize(size);
   const [view, setView] = useState(() => normalizeView(defaultView));
@@ -81,9 +82,9 @@ export default function AssetsGrid({
         open(item || null);
         return;
       }
-      navigateFromTile(item?.link, router);
+      navigateFromTile(item?.link);
     },
-    [router, clickAction, open],
+    [clickAction, open],
   );
 
   if (safe.length === 0) return null;

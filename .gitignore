@@ -58,3 +58,11 @@ Desktop.ini
 
 # docker local overrides
 docker-compose.override.yml
+/public/admin/
+
+# Tina generated
+tina/__generated__/
+tina/tina-lock.json
+.api-hidden-for-export/
+.admin-hidden-for-export/
+

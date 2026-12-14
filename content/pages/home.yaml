@@ -1,0 +1,11 @@
+title: Home
+body: |
+  Hello - this is your home for data products, projects, and the ideas behind them.
+
+  <Grid itemIds={["experiment-timeline-kazakh-rulers", "project-parks-and-parkings", "dataset-mta-turnstile-usage", "road-network-chart-south-koreas", "population-charts-central-asia", "experiment-osm-building-taxonomy", "experiment-ridge-plot-ferghana-central-asia", "road-network-chart-european-france", "road-network-chart-former-yugoslavia", "hillshaded-romania", "population-charts-eastern-asia", "lidar-central-são-paulo-brazil"]} />
+
+  We turn complex data into clear visuals, useful tools, and stories worth exploring.
+
+  <Pipeline words={["ROI", "expert guidance", "experience", "data visualization", "charts & maps", "reproducible reports", "LLMs", "AI assistants", "clear storytelling", "dashboards", "model evaluation", "prompt pipelines", "pattern finding", "KPIs", "exploratory analysis", "decision support", "automated workflows", "trusted outputs"]} stages={[{kicker: "Get and set data", title: "Raw sources", chips: ["Databases", "Excel spreadsheets", "CSV and JSON exports", "APIs", "Google Sheets"]}, {kicker: "Transform", title: "Automated workflows", chips: ["Python and Low-Code pipelines", "Custom scripts and modules", "Scheduled automations"]}, {kicker: "Deliver value", title: "Products for people", chips: ["Production-ready visualizations", "Web reports and dashboards", "Reliable recurring delivery"]}]} />
+
+  Curious about a collaboration? [Let's make your data insightful again!](/about/)

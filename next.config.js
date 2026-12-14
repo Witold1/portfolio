@@ -1,8 +1,12 @@
+const path = require('path');
+const webpack = require('webpack');
 const pkg = require('./package.json');
+
+const isStaticExport = process.env.STATIC_EXPORT === '1';
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: 'export',
+  ...(isStaticExport ? { output: 'export' } : {}),
   basePath: '/portfolio',
   assetPrefix: '/portfolio/',
   trailingSlash: true,
@@ -16,6 +20,9 @@ const nextConfig = {
     NEXT_PUBLIC_DEFAULT_CITATION_AUTHOR: process.env.NEXT_PUBLIC_DEFAULT_CITATION_AUTHOR || '',
     /** Optional CDN/origin prefix for relative media keys (gallery, future MDX assets). */
     NEXT_PUBLIC_MEDIA_BASE_URL: process.env.NEXT_PUBLIC_MEDIA_BASE_URL || '',
+  },
+  typescript: {
+    ignoreBuildErrors: true,
   },
   images: {
     unoptimized: true,
@@ -38,6 +45,25 @@ const nextConfig = {
       { protocol: 'http', hostname: 'localhost', pathname: '/**' },
       { protocol: 'http', hostname: '127.0.0.1', pathname: '/**' },
     ],
+  },
+  webpack: (config, {dev}) => {
+    if (!dev) {
+      const stub = path.resolve(__dirname, 'src/lib/tina/prodStub.js')
+      const devServerProd = path.resolve(__dirname, 'src/lib/tina/devServer.prod.js')
+      const devClientProd = path.resolve(__dirname, 'src/lib/tina/devClient.prod.js')
+      config.plugins.push(
+        new webpack.NormalModuleReplacementPlugin(/^tinacms(\/.*)?$/, stub),
+        new webpack.NormalModuleReplacementPlugin(
+          /tina[\\/]devServer(\.js)?$/,
+          devServerProd,
+        ),
+        new webpack.NormalModuleReplacementPlugin(
+          /tina[\\/]devClient(\.js)?$/,
+          devClientProd,
+        ),
+      )
+    }
+    return config
   },
 };
 

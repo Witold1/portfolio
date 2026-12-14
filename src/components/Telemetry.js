@@ -1,8 +1,10 @@
-import { useRouter } from 'next/router';
-import { Telemetry } from 'witold1-blog-telemetry/react';
+'use client'
+
+import {Telemetry} from 'witold1-blog-telemetry/react'
+import {useAppPath} from '../lib/useAppPath'
 
 /** Shared GoatCounter / GA4 / Clarity (witold1-blog-telemetry). */
 export default function TelemetrySlot() {
-  const router = useRouter();
-  return <Telemetry path={router.asPath} />;
+  const path = useAppPath()
+  return <Telemetry path={path} />
 }

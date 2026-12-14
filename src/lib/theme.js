@@ -45,7 +45,7 @@ export function setThemePreference(preference) {
   return result;
 }
 
-/** Inline FOUC script for _document (keeps storage key / prefs in sync). */
+/** Inline script so the theme is set before paint. */
 export function themeInitScript() {
   const k = JSON.stringify(THEME_STORAGE_KEY);
   const d = JSON.stringify(THEME_DEFAULT);

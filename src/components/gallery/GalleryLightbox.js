@@ -21,7 +21,7 @@ function getCarouselSlides(item) {
     : [];
 }
 
-export default function GalleryLightbox({ isOpen, onClose, item }) {
+export default function GalleryLightbox({ isOpen, onClose, item, tinaFields = null }) {
   const [mounted, setMounted] = useState(false);
   const backdropRef = useRef(null);
   useEscapeToClose(onClose, { enabled: isOpen });
@@ -120,7 +120,11 @@ export default function GalleryLightbox({ isOpen, onClose, item }) {
       aria-modal="true"
       aria-label={item.title || 'Enlarged gallery item'}
     >
-      <div className="gallery-lightbox-frame" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="gallery-lightbox-frame"
+        onClick={(e) => e.stopPropagation()}
+        data-tina-field={tinaFields?.doc}
+      >
         <div className="gallery-lightbox-stack">
           <GalleryLightboxNavBar
             onClose={onClose}
@@ -130,7 +134,11 @@ export default function GalleryLightbox({ isOpen, onClose, item }) {
             onNext={hasSlideNav ? goNext : undefined}
           />
           <div className="gallery-lightbox-stage-wrap">
-            <div className="gallery-lightbox-stage" {...swipeHandlers}>
+            <div
+              className="gallery-lightbox-stage"
+              {...swipeHandlers}
+              data-tina-field={tinaFields?.media}
+            >
               <GalleryLightboxItemMedia item={item} slideIndex={slideIndex} />
             </div>
           </div>
@@ -139,6 +147,7 @@ export default function GalleryLightbox({ isOpen, onClose, item }) {
             layers={layers}
             shareUrl={shareUrl}
             shareText={shareText}
+            tinaFields={tinaFields}
           />
         </div>
       </div>

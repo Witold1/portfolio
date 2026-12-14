@@ -2,7 +2,7 @@
  * Visibility flags for MDX / gallery items.
  *
  * - `hidden: true` — drafts/previews: omit from public lists + HTML sitemap;
- *   detail pages still build but emit `noindex`. Admin “Show hidden items”
+ *   detail pages still build but emit `noindex`. Settings “Show hidden items”
  *   reveals them in lists.
  * - `listed: false` — public hub children: omit from chronological blog/project
  *   grids and home featured picks, but remain indexable and appear in the

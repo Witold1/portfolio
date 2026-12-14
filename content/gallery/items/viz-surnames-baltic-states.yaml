@@ -1,7 +1,6 @@
 title: Surnames of the Baltic States
 subtitle: Estonia, Latvia, Lithuania
-created: 2024-06-15
-
+created: "2024-06-15"
 series: surnames
 categories: [cartography]
 tags: [surnames, wordcloud, Baltic States]
@@ -9,4 +8,5 @@ tags: [surnames, wordcloud, Baltic States]
 type: image
 src: blogposts/project-surnames/viz-surnames-baltic-states/viz-surnames-baltic-states--merged.webp
 
-link: /projects/project-surnames-navigator
+link:
+  - /projects/project-surnames-navigator

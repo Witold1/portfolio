@@ -1,30 +1,20 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useRouter } from 'next/router';
+import '../styles/debug-section.css';
 import { appVersion, buildMode } from '../lib/appVersion';
+import { useAppPath } from '../lib/useAppPath';
 import { useCopyToClipboard } from '../lib/useCopyToClipboard';
-
-function resolveAppRelativePath() {
-  if (typeof window === 'undefined') return '-';
-  const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || '').replace(/\/$/, '');
-  let pathname = window.location.pathname;
-  if (basePath && pathname.startsWith(basePath)) {
-    pathname = pathname.slice(basePath.length) || '/';
-  }
-  return `${pathname}${window.location.search}${window.location.hash}`;
-}
 
 /**
  * Collapsible environment block for bug reports (ported from DebugSection.vue).
  */
 export default function DebugSection({ lastRenderMs = null }) {
-  const router = useRouter();
   const [open, setOpen] = useState(false);
   const { copied: copyDone, copy } = useCopyToClipboard(2000);
   const [viewportSize, setViewportSize] = useState({ w: 0, h: 0 });
   const [screenSize, setScreenSize] = useState({ w: 0, h: 0 });
-  const [appPath, setAppPath] = useState('-');
+  const appPath = useAppPath();
   const [lastError, setLastError] = useState(null);
   const [theme, setTheme] = useState('light');
 
@@ -50,23 +40,6 @@ export default function DebugSection({ lastRenderMs = null }) {
       mo.disconnect();
     };
   }, [updateSizesAndTheme]);
-
-  const refreshAppPath = useCallback(() => {
-    setAppPath(resolveAppRelativePath());
-  }, []);
-
-  useEffect(() => {
-    if (!router.isReady) return;
-    refreshAppPath();
-    router.events.on('routeChangeComplete', refreshAppPath);
-    window.addEventListener('popstate', refreshAppPath);
-    window.addEventListener('hashchange', refreshAppPath);
-    return () => {
-      router.events.off('routeChangeComplete', refreshAppPath);
-      window.removeEventListener('popstate', refreshAppPath);
-      window.removeEventListener('hashchange', refreshAppPath);
-    };
-  }, [router, router.isReady, refreshAppPath]);
 
   useEffect(() => {
     const onError = (event) => {

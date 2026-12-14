@@ -1161,19 +1161,12 @@ html.dark .gallery-lightbox-backdrop {
   color: var(--page-fg);
 }
 
-.gallery-grid-toggle-icon,
-.toolbar-icon {
+.gallery-grid-toggle-icon {
   display: inline-block;
   flex-shrink: 0;
   width: 1.125rem;
   height: 1.125rem;
   opacity: 0.92;
-}
-
-.toolbar-icon {
-  background-color: currentColor;
-  -webkit-mask: var(--toolbar-icon) center / contain no-repeat;
-  mask: var(--toolbar-icon) center / contain no-repeat;
 }
 
 .gallery-load-more {
@@ -1218,4 +1211,84 @@ html.dark .gallery-lightbox-backdrop {
   width: 1.125rem;
   height: 1.125rem;
   flex-shrink: 0;
+}
+
+/* Tina visual-editing canvas for a single gallery YAML document */
+.gallery-visual {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding-bottom: 3rem;
+}
+
+.gallery-visual-media {
+  width: 100%;
+}
+
+.gallery-visual-media .gallery-lightbox-media-img,
+.gallery-visual-media .gallery-lightbox-media-el {
+  width: 100%;
+  height: auto;
+  max-height: min(70vh, 36rem);
+  object-fit: contain;
+}
+
+.gallery-visual-title h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  line-height: 1.25;
+  font-weight: 650;
+}
+
+.gallery-visual-subtitle {
+  margin: 0;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--text-muted, #52525b);
+}
+
+.gallery-visual-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 0.25rem 0 0;
+}
+
+.gallery-visual-meta dt {
+  margin: 0;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-faint, #71717a);
+}
+
+.gallery-visual-meta dd {
+  margin: 0.15rem 0 0;
+  font-size: 0.9375rem;
+}
+
+.gallery-visual-notes h2,
+.gallery-visual-links h2 {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-faint, #71717a);
+}
+
+.gallery-visual-notes p,
+.gallery-visual-links li {
+  margin: 0 0 0.5rem;
+  font-size: 0.975rem;
+  line-height: 1.5;
+}
+
+.gallery-visual-placeholder {
+  color: var(--text-faint, #a1a1aa);
+  font-style: italic;
 }

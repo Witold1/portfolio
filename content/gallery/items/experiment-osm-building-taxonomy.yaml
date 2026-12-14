@@ -1,7 +1,6 @@
 title: Simplified building taxonomy of selected cities
 subtitle: OSM-based building taxonomy of selected cities (animation, .mp4 | created with ezgif.com)
-created: 2024
-
+created: "2024"
 series: experiment
 categories: [visualizations, other]
 tags: [General]
@@ -9,4 +8,5 @@ tags: [General]
 type: video
 src: gallery/experiment-osm-building-taxonomy/experiment-osm-building-taxonomy.mp4
 
-link: /blog/viz-building-taxonomy
+link:
+  - /blog/viz-building-taxonomy

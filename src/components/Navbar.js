@@ -65,7 +65,7 @@ export default function Navbar() {
             onClick={cycleTheme}
             aria-label={`${meta.label}, ${meta.nextHint}`}
             title={meta.label}
-            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm text-zinc-500 transition-colors hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
+            className="flex h-10 w-10 shrink-0 items-center justify-center rounded-sm text-zinc-900 transition-opacity hover:opacity-60 dark:text-zinc-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-zinc-400"
           >
             <ToolbarIcon name={meta.icon} size="1.5rem" />
           </button>

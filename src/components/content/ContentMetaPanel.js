@@ -12,7 +12,7 @@ const DESKTOP_MQ = '(min-width: 768px)';
  * Narrow screens: collapsed by default behind a show/hide toggle.
  * md+: always visible (no toggle).
  */
-export default function ContentMetaPanel({ metaLine, tags }) {
+export default function ContentMetaPanel({ metaLine, tags, tinaFields = null }) {
   const tagList = normalizeTags(tags);
   const hasMeta = Boolean(metaLine);
   const hasTags = tagList.length > 0;
@@ -43,7 +43,12 @@ export default function ContentMetaPanel({ metaLine, tags }) {
         </div>
       ) : null}
       {hasTags ? (
-        <div className="content-tag-index content-tag-index--in-panel" role="list" aria-label="Tags">
+        <div
+          className="content-tag-index content-tag-index--in-panel"
+          role="list"
+          aria-label="Tags"
+          data-tina-field={tinaFields?.tags}
+        >
           {tagList.map((tag) => (
             <Link
               key={tag}

@@ -1,7 +1,6 @@
 title: Surnames of Central Asia
 subtitle: Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan
-created: 2024-06-15
-
+created: "2024-06-15"
 series: surnames
 categories: [cartography]
 tags: [surnames, wordcloud, Central Asia]
@@ -9,4 +8,5 @@ tags: [surnames, wordcloud, Central Asia]
 type: image
 src: blogposts/project-surnames/viz-surnames-central-asia/viz-surnames-central-asia--merged.webp
 
-link: /projects/project-surnames-navigator
+link:
+  - /projects/project-surnames-navigator

@@ -2,7 +2,7 @@
 
 export const SITE_ORGANIZATION = "Witold's Data Consulting";
 
-/** Absolute page URL for canonical / Open Graph / share links (aligned with PageMeta). */
+/** Absolute page URL for canonical / Open Graph / share links. */
 export function absolutePageUrl(pathname) {
   const site = process.env.NEXT_PUBLIC_SITE_URL || 'https://witold1.github.io';
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH || '/portfolio';

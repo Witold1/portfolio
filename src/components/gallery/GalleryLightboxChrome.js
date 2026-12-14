@@ -37,6 +37,7 @@ export default function GalleryLightboxChrome({
   layers,
   shareUrl,
   shareText,
+  tinaFields = null,
 }) {
   const actionsMenuId = useId();
   const [detailsOpen, setDetailsOpen] = useState(false);
@@ -130,9 +131,11 @@ export default function GalleryLightboxChrome({
         id={`gallery-lightbox-details-${item.id}`}
         className="gallery-lightbox-details"
       >
-        {noteParagraphs.map((note, index) => (
-          <p key={index}>{note}</p>
-        ))}
+        <div data-tina-field={tinaFields?.notes}>
+          {noteParagraphs.map((note, index) => (
+            <p key={index}>{note}</p>
+          ))}
+        </div>
         {detailLinks.length ? (
           <p className="gallery-lightbox-details-links">
             <span className="gallery-lightbox-details-label">{detailsLinkLabel}</span>{' '}
@@ -207,8 +210,19 @@ export default function GalleryLightboxChrome({
     <footer className="gallery-lightbox-chrome">
       {showCaption ? (
         <div className="gallery-lightbox-caption">
-          {title ? <p className="gallery-lightbox-title">{title}</p> : null}
-          {subtitle ? <p className="gallery-lightbox-subtitle">{subtitle}</p> : null}
+          {title ? (
+            <p className="gallery-lightbox-title" data-tina-field={tinaFields?.title}>
+              {title}
+            </p>
+          ) : null}
+          {subtitle ? (
+            <p
+              className="gallery-lightbox-subtitle"
+              data-tina-field={tinaFields?.subtitle}
+            >
+              {subtitle}
+            </p>
+          ) : null}
         </div>
       ) : null}
 

@@ -1,7 +1,6 @@
 title: NYC MTA Turnstile Usage Dataset, hourly trends
 subtitle: NYC MTA Turnstile Usage Dataset, hourly trends (data from NYC Open Data)
-created: 2021-12
-
+created: "2021-12"
 series: dataset
 categories: [analytics]
 tags: [NYC, MTA, Turnstile Usage, Dataset, hourly trends]

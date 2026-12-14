@@ -4,7 +4,7 @@ import { DATE_CALENDARS } from '../../lib/adminPrefs';
 import { formatContentDateLabel } from '../../lib/content/contentDate';
 import { useAdminPrefs } from './AdminPrefsProvider';
 
-/** Fixed sample used only on Admin so calendar changes are visible without leaving the page. */
+/** Fixed sample used only on Settings so calendar changes are visible without leaving the page. */
 const DATE_CALENDAR_EXAMPLE = { created: '2026-07-15' };
 
 function AdminRow({ label, hint, children, below }) {
@@ -51,7 +51,7 @@ export default function AdminSettings() {
     <div className="flex-grow py-10">
       <div className="max-w-lg mx-auto px-4">
         <header className="mb-8">
-          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">Admin</h1>
+          <h1 className="text-2xl font-semibold tracking-tight text-zinc-900 dark:text-zinc-50">Settings</h1>
           <p className="mt-1 text-zinc-900 dark:text-zinc-50">
             Local preferences stored in this browser only.
           </p>

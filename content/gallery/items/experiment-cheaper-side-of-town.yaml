@@ -1,0 +1,15 @@
+title: Experiment "Cheaper side of town?"
+subtitle: Small illustration for deviation from an average asking price of residential real estate across parts in biggest cities of Kazakhstan.
+created: "2026-12"
+
+series: experiment
+categories: [visualizations]
+tags: [Kazakhstan, real estate, wind rose, price deviation]
+
+type: carousel
+src: gallery/experiment-cheaper-side-of-town/experiment-cheaper-side-of-town--1.webp
+slides:
+  - src: gallery/experiment-cheaper-side-of-town/experiment-cheaper-side-of-town--1.webp
+    alt: Cheaper side of town map with wind-rose price charts for Kazakhstan cities
+  - src: gallery/experiment-cheaper-side-of-town/experiment-cheaper-side-of-town--2.webp
+    alt: Cheaper side of town alternate rendering

@@ -1,7 +1,6 @@
 title: Surnames of the Iberian Peninsula
 subtitle: Spain, Portugal, Andorra
-created: 2024-06-15
-
+created: "2024-06-15"
 series: surnames
 categories: [cartography]
 tags: [surnames, wordcloud, Iberian Peninsula]
@@ -9,4 +8,5 @@ tags: [surnames, wordcloud, Iberian Peninsula]
 type: image
 src: blogposts/project-surnames/viz-surnames-iberian-peninsula/viz-surnames-iberian-peninsula--merged.webp
 
-link: /projects/project-surnames-navigator
+link:
+  - /projects/project-surnames-navigator

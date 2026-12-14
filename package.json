@@ -2,9 +2,16 @@
   "name": "my-next-app",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=22"
+  },
+
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "postinstall": "node scripts/patch-tina-datalayer.mjs",
+    "dev": "node scripts/patch-tina-datalayer.mjs && tinacms dev -c \"next dev\"",
+    "build": "node scripts/build-static.mjs",
+    "build:server": "next build",
+    "build:tina": "node scripts/patch-tina-datalayer.mjs && tinacms build --local --skip-cloud-checks",
     "start": "next start",
     "lint": "next lint"
   },
@@ -12,18 +19,28 @@
     "gray-matter": "^4.0.3",
     "next": "^15.0.2",
     "next-mdx-remote": "^5.0.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "react-qr-code": "^2.2.0",
     "remark-gfm": "^4.0.1",
     "tailwindcss": "^3.4.14",
+    "tinacms": "^3.15.2",
     "witold1-blog-telemetry": "github:Witold1/witold1-blog-telemetry#main",
     "yaml": "^2.7.0"
   },
   "devDependencies": {
+    "@tinacms/cli": "^4.0.5",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.20",
     "eslint": "^8.57.0",
     "eslint-config-next": "^15.0.2",
-    "postcss": "^8.4.47"
+    "postcss": "^8.4.47",
+    "typescript": "^6.0.3"
+  },
+  "allowScripts": {
+    "better-sqlite3@12.11.1": true,
+    "esbuild@0.28.2": true
   }
 }

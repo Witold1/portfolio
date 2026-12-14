@@ -2,12 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@import './gallery.css';
 @import './content.css';
-@import './home.css';
-@import './mdx.css';
-@import './admin.css';
-@import './debug-section.css';
 
 /*
  * Site design tokens (zinc). Prefer these over raw gray/slate hex.

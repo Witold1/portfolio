@@ -77,6 +77,17 @@
   margin-bottom: 0;
 }
 
+.about-intro__richtext p {
+  margin: 0 0 1rem;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.about-intro__richtext p:last-child {
+  margin-bottom: 0;
+}
+
 @media (max-width: 640px) {
   .about-intro {
     grid-template-columns: 1fr;
@@ -102,25 +113,11 @@
 }
 
 .home-mosaic__cell {
-  position: relative;
   display: block;
   width: 100%;
-  margin: 0;
-  padding: 0;
-  border: none;
   aspect-ratio: 4 / 3;
   overflow: hidden;
   background: var(--surface);
-  cursor: pointer;
-  font: inherit;
-  text-align: left;
-  color: inherit;
-}
-
-.home-mosaic__cell:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: -2px;
-  z-index: 1;
 }
 
 .home-mosaic__cell img {
@@ -128,35 +125,6 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.home-mosaic__title {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0;
-  padding: 0.65rem 0.75rem;
-  box-sizing: border-box;
-  background: rgba(0, 0, 0, 0.5);
-  color: rgb(250 250 250);
-  font-size: clamp(0.75rem, 1.6vw, 0.875rem);
-  font-weight: 600;
-  line-height: 1.35;
-  letter-spacing: 0.01em;
-  text-align: center;
-  text-wrap: balance;
-  overflow-wrap: anywhere;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.18s ease;
-}
-
-.home-mosaic__cell--open .home-mosaic__title,
-.home-mosaic__cell:focus-visible .home-mosaic__title {
-  opacity: 1;
 }
 
 @media (max-width: 720px) {
@@ -388,8 +356,7 @@ html.dark .flow-chip {
 
 @media (prefers-reduced-motion: reduce) {
   .flow-dot,
-  .home-mosaic__cell img,
-  .home-mosaic__title {
+  .home-mosaic__cell img {
     animation: none !important;
     transition: none !important;
   }

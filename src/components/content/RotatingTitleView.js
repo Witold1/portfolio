@@ -10,6 +10,7 @@ export default function RotatingTitleView({
   intervalMs = 2500,
   fadeMs = 800,
   className = 'content-title',
+  ...rest
 }) {
   const list = Array.isArray(variants)
     ? variants.filter((v) => typeof v === 'string' && v.trim())
@@ -58,7 +59,11 @@ export default function RotatingTitleView({
   const text = list[index] || list[0];
 
   if (reducedMotion || list.length === 1) {
-    return <h1 className={className}>{list[0]}</h1>;
+    return (
+      <h1 className={className} {...rest}>
+        {list[0]}
+      </h1>
+    );
   }
 
   return (
@@ -66,6 +71,7 @@ export default function RotatingTitleView({
       className={`${className} rotating-title rotating-title--${phase}`}
       style={{ transitionDuration: `${fadeMs}ms` }}
       aria-live="off"
+      {...rest}
     >
       {text}
     </h1>
