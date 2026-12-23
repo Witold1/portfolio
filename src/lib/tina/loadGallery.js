@@ -39,6 +39,7 @@ export function galleryItemFromTinaDoc(doc) {
 
   if (doc.subtitle) item.subtitle = doc.subtitle
   if (doc.created) item.created = String(doc.created).trim()
+  if (doc.polished) item.polished = String(doc.polished).trim()
   if (doc.series) item.series = String(doc.series).trim()
   if (doc.hidden) item.hidden = true
   if (Array.isArray(doc.tags)) {

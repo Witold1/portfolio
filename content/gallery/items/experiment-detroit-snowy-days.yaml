@@ -1,0 +1,16 @@
+title: Experiment "Detroit snowy days"
+subtitle: Michigan Christmas snow cover since 1950, and daily temperatures around Detroit
+created: "2026-02"
+polished: "2026-12"
+
+series: experiment
+categories: [visualizations, cartography]
+tags: [Detroit, Michigan, snow, temperature, weather]
+
+type: carousel
+src: gallery/experiment-detroit-snowy-days/experiment-detroit-snowy-days--1.webp
+slides:
+  - src: gallery/experiment-detroit-snowy-days/experiment-detroit-snowy-days--1.webp
+    alt: Deepest snow cover from December 24th to December 26th for 72 weather stations in Michigan, year by year since 1950
+  - src: gallery/experiment-detroit-snowy-days/experiment-detroit-snowy-days--2.webp
+    alt: Median daily temperature across weather stations within a 70 km radius of downtown Detroit, 1950 to 2025

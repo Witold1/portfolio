@@ -24,6 +24,8 @@ const GalleryGridCard = memo(
     notes,
     link,
     subtitle,
+    created,
+    polished,
     slides,
     disabled,
     uniformObjectFit = 'cover',
@@ -76,12 +78,14 @@ const GalleryGridCard = memo(
           categories,
           title,
           subtitle,
+          created,
+          polished,
           notes,
           link,
           slides,
         }),
       );
-    }, [onClick, id, type, src, categories, title, subtitle, notes, link, slides]);
+    }, [onClick, id, type, src, categories, title, subtitle, created, polished, notes, link, slides]);
 
     const handleCardClick = useCallback(() => {
       if (disabled) return;

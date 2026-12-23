@@ -18,6 +18,7 @@ Keep the top of each file in this order (omit keys you do not need). Use a blank
 title: …
 subtitle: …
 created: …
+polished: …
 
 series: …
 categories: […]
@@ -34,7 +35,8 @@ Omit any group you do not need. `hidden` and `slides` sit with the media block (
 
 ## Optional fields
 
-- `created` - when the work was made (`YYYY`, `YYYY-MM`, or `YYYY-MM-DD`); items sort **newest first**, then a series-diversity pass spreads items that share the same series so they do not clump. Items without `created` appear last. Not shown in the lightbox chrome yet. Legacy alias: `date`.
+- `created` - when the work was made (`YYYY`, `YYYY-MM`, or `YYYY-MM-DD`); items sort **newest first**, then a series-diversity pass spreads items that share the same series so they do not clump. Items without `created` appear last. Shown in the lightbox as “Created during …”. Legacy alias: `date`.
+- `polished` - optional revisit date in the same formats. Shown as “Polished during …”, same as blog and project pages. Use it when an older piece was refactored or improved later. Sorting and year grouping still use `created`.
 - `series` - optional kebab-case slug for related works (`lidar`, `population-charts`, `surnames`, …). Used for diversify + **Group → Series** on `/gallery`. Omit on one-offs.
 - `subtitle` - secondary line (lightbox caption / card hover); `suptitle` is accepted as an alias
 - `tags` - free-form labels for search / filtering

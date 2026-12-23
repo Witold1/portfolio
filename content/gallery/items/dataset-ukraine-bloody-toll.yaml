@@ -1,12 +1,18 @@
 title: Experiment "Ukraine's bloody tool"
 subtitle: Visualizing official casualty cross-reports since Feb 2022
 created: "2025-04"
+polished: "2026-12"
 series: dataset
 categories: [visualizations]
 tags: [Ukraine, casualties, visualization]
 
-type: image
+type: carousel
 src: gallery/dataset-ukraine-bloody-toll/dataset-ukraine-bloody-toll.webp
+slides:
+  - src: gallery/dataset-ukraine-bloody-toll/dataset-ukraine-bloody-toll.webp
+    alt: Monthly casualty estimates reported by each side for the opposing side since February 2022
+  - src: gallery/dataset-ukraine-bloody-toll/dataset-ukraine-bloody-toll--grid.webp
+    alt: Grid of figures showing cumulative casualties claimed by each side, February 2022 to November 2026
 
 link:
   - /blog/viz-ukraines-bloody-tool

@@ -7,6 +7,7 @@ import { downloadSvgFromUrl } from '../../lib/downloadSvg';
 import { isExternalUrl, getLinkBrand } from '../../lib/isExternalUrl';
 import { useCopyToClipboard } from '../../lib/useCopyToClipboard';
 import BrandLinkIcon from '../content/BrandLinkIcon';
+import ContentMetaLine from '../content/ContentMetaLine';
 
 function TextLink({ href, label, ariaLabel, className }) {
   const external = isExternalUrl(href);
@@ -62,6 +63,8 @@ export default function GalleryLightboxChrome({
   const {
     title,
     subtitle,
+    created,
+    polished,
     hasAbout,
     hasLinks,
     canShare,
@@ -222,6 +225,15 @@ export default function GalleryLightboxChrome({
             >
               {subtitle}
             </p>
+          ) : null}
+          {created || polished ? (
+            <div className="content-meta-line gallery-lightbox-meta">
+              <ContentMetaLine
+                created={created}
+                polished={polished}
+                tinaFields={tinaFields}
+              />
+            </div>
           ) : null}
         </div>
       ) : null}

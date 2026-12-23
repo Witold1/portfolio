@@ -380,6 +380,7 @@ export default defineConfig({
           },
           {type: 'string', name: 'subtitle', label: 'Subtitle'},
           {type: 'string', name: 'created', label: 'Created', description: 'YYYY, YYYY-MM, or YYYY-MM-DD'},
+          {type: 'string', name: 'polished', label: 'Polished', description: 'Optional revisit date: YYYY, YYYY-MM, or YYYY-MM-DD'},
           {type: 'string', name: 'series', label: 'Series slug'},
           {
             type: 'string',

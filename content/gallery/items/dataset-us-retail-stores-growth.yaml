@@ -1,0 +1,20 @@
+title: Experiment "Retail growth"
+subtitle: How Walmart and Kmart spread across the USA
+created: "2023-05"
+polished: "2026-12"
+
+series: dataset
+categories: [cartography, visualizations]
+tags: [Walmart, Kmart, retail, USA, animation]
+
+type: carousel
+src: gallery/dataset-us-retail-stores-growth/dataset-us-retail-stores-growth--walmart.mp4
+slides:
+  - src: gallery/dataset-us-retail-stores-growth/dataset-us-retail-stores-growth--walmart.mp4
+    type: video
+    alt: Walmart store openings across the USA
+    poster: gallery/dataset-us-retail-stores-growth/dataset-us-retail-stores-growth--walmart.poster.webp
+  - src: gallery/dataset-us-retail-stores-growth/dataset-us-retail-stores-growth--kmart.mp4
+    type: video
+    alt: Kmart store openings across the USA
+    poster: gallery/dataset-us-retail-stores-growth/dataset-us-retail-stores-growth--kmart.poster.webp

@@ -21,6 +21,7 @@
  * @property {GallerySlide[]} [slides] Present when `type === 'carousel'`
  * @property {string} [subtitle] Also accepted from YAML as `suptitle`
  * @property {string} [created] `YYYY`, `YYYY-MM`, or `YYYY-MM-DD` (YAML alias: `date`)
+ * @property {string} [polished] Optional revisit date; shown as “Polished during …”
  * @property {string} [series] Optional series slug (kebab-case); used for diversify + group-by-series
  * @property {string | string[]} [link] Site paths and/or external URLs (normalized); blog/project → toolbar, others → details
  * @property {string[]} [notes] Normalized paragraph list for lightbox Details

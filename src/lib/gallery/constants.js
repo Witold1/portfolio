@@ -39,6 +39,7 @@ export function pickGalleryLightboxItem(item) {
   if (item.link) out.link = item.link;
   if (item.slides) out.slides = item.slides;
   if (item.created) out.created = item.created;
+  if (item.polished) out.polished = item.polished;
   if (item.shareUrl) out.shareUrl = item.shareUrl;
   return out;
 }

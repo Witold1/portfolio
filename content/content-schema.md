@@ -50,7 +50,7 @@ Keep fields in this order (omit keys you do not need). Indent all frontmatter ke
 - `slug`: string (derived from file path for MDX; filename stem for gallery YAML)
 - `created`: YYYY-MM-DD (gallery also accepts YYYY / YYYY-MM) - shown as “Created during …”. Legacy alias: `date`.
 - `edited`: optional revisit date (YYYY / YYYY-MM / YYYY-MM-DD) - “Edited during …”
-- `polished`: softer alias of `edited` - “Polished during …” (used instead of `edited` when both are set)
+- `polished`: softer alias of `edited` - “Polished during …” (used instead of `edited` when both are set). Gallery YAML accepts the same field.
 - `excerpt`: short summary
 - `tags`: string[]
 - `coverImage`: absolute or site-relative URL

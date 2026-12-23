@@ -26,7 +26,7 @@ export default function ContentMetaLine({
         </span>
       ) : null}
       {editedLabel ? (
-        <span className="content-meta-line__edited" data-tina-field={tinaFields?.edited}>
+        <span className="content-meta-line__edited" data-tina-field={tinaFields?.polished || tinaFields?.edited}>
           {editedLabel}
         </span>
       ) : null}

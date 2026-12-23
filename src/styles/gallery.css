@@ -458,6 +458,12 @@ html.dark .gallery-lightbox-backdrop {
   color: rgba(255, 255, 255, 0.78);
 }
 
+.gallery-lightbox-meta {
+  margin: 0.45rem 0 0;
+  color: rgba(255, 255, 255, 0.62);
+  font-size: 0.875rem;
+}
+
 .gallery-lightbox-toolbar {
   display: flex;
   flex-wrap: wrap;

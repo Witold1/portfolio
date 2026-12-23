@@ -60,16 +60,16 @@ function normalizeCategories(raw, allowed, fileLabel) {
   return out;
 }
 
-function normalizeCreated(raw, fileLabel) {
+function normalizeIsoDate(raw, fileLabel, fieldName) {
   if (raw == null || raw === '') return null;
-  const created = String(raw).trim();
-  if (!created) return null;
-  if (!/^\d{4}(-\d{2})?(-\d{2})?$/.test(created)) {
+  const value = String(raw).trim();
+  if (!value) return null;
+  if (!/^\d{4}(-\d{2})?(-\d{2})?$/.test(value)) {
     throw new Error(
-      `${fileLabel}: "created" must be ISO-like (YYYY, YYYY-MM, or YYYY-MM-DD), got "${created}"`
+      `${fileLabel}: "${fieldName}" must be ISO-like (YYYY, YYYY-MM, or YYYY-MM-DD), got "${value}"`
     );
   }
-  return created;
+  return value;
 }
 
 /** Optional series slug: lowercase kebab-case (`lidar`, `population-charts`). */
@@ -151,7 +151,8 @@ function parseItemFile(filePath) {
         ? doc.suptitle
         : undefined;
   const subtitle = subtitleRaw?.trim() || undefined;
-  const created = normalizeCreated(doc.created ?? doc.date, fileLabel);
+  const created = normalizeIsoDate(doc.created ?? doc.date, fileLabel, 'created');
+  const polished = normalizeIsoDate(doc.polished, fileLabel, 'polished');
   const series = normalizeSeries(doc.series, fileLabel);
   const notesParas = normalizeGalleryNotesParagraphs(doc.notes);
 
@@ -173,6 +174,7 @@ function parseItemFile(filePath) {
   if (type === 'carousel') item.slides = slides;
   if (subtitle) item.subtitle = subtitle;
   if (created) item.created = created;
+  if (polished) item.polished = polished;
   if (series) item.series = series;
   if (link) item.link = link;
   if (notesParas.length) item.notes = notesParas;

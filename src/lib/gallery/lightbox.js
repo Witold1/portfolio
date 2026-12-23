@@ -12,6 +12,8 @@ import {
 const EMPTY_LAYERS = {
   title: '',
   subtitle: '',
+  created: '',
+  polished: '',
   hasAbout: false,
   hasLinks: false,
   canShare: false,
@@ -34,6 +36,8 @@ export function resolveGalleryLightboxLayers(item) {
 
   const title = typeof item.title === 'string' ? item.title.trim() : '';
   const subtitle = typeof item.subtitle === 'string' ? item.subtitle.trim() : '';
+  const created = typeof item.created === 'string' ? item.created.trim() : '';
+  const polished = typeof item.polished === 'string' ? item.polished.trim() : '';
   const noteParagraphs = normalizeGalleryNotesParagraphs(item.notes);
   const { site, detail } = partitionGalleryLinks(item.link);
   const toolbarLinks = galleryToolbarLinkEntries(site);
@@ -52,12 +56,14 @@ export function resolveGalleryLightboxLayers(item) {
   const canDownloadSvg = type === 'image' && isSvgMediaUrl(item.src);
   const svgDownloadUrl = canDownloadSvg ? String(item.src).trim() : '';
 
-  const showCaption = Boolean(title || subtitle);
+  const showCaption = Boolean(title || subtitle || created || polished);
   const showChrome = showCaption || hasAbout || hasLinks || canShare || canDownloadSvg;
 
   return {
     title,
     subtitle,
+    created,
+    polished,
     hasAbout,
     hasLinks,
     canShare,

@@ -41,6 +41,8 @@ function TinaLightboxLive({query, variables, data, isOpen, onClose, fallbackItem
               media: tinaField(doc, liveItem?.type === 'carousel' ? 'slides' : 'src'),
               title: tinaField(doc, 'title'),
               subtitle: tinaField(doc, 'subtitle'),
+              created: tinaField(doc, 'created'),
+              polished: tinaField(doc, 'polished'),
               notes: tinaField(doc, 'notes'),
             }
           : null
