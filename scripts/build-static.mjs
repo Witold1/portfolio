@@ -1,7 +1,8 @@
 /**
  * Static export for GitHub/GitLab Pages.
  * Public pages still read content/ only.
- * When TinaCloud credentials are present, build and ship `/admin`.
+ * When TinaCloud credentials are present, build and ship `/admin`, and keep
+ * Tina visual-editing clients on the public pages for the Cloud preview.
  * Local media/gallery API routes stay out of the export.
  */
 import {existsSync, renameSync, rmSync} from 'node:fs'
@@ -46,6 +47,7 @@ try {
   if (cloudEnabled()) {
     await run('node', ['scripts/patch-tina-datalayer.mjs'])
     await run('npx', ['tinacms', 'build'])
+    await run('node', ['scripts/patch-tina-client-token.mjs'])
   } else if (existsSync(adminDir)) {
     renameSync(adminDir, adminHidden)
     hidAdmin = true
@@ -58,6 +60,26 @@ try {
   // only admin/.gitignore and /admin would 404.
   const exportedAdminIgnore = path.join(root, 'out', 'admin', '.gitignore')
   if (existsSync(exportedAdminIgnore)) rmSync(exportedAdminIgnore)
+
+  const token = String(process.env.TINA_TOKEN || '').trim()
+  if (token) {
+    const {readdirSync, readFileSync, statSync} = await import('node:fs')
+    const leaked = []
+    const walk = (dir) => {
+      for (const name of readdirSync(dir)) {
+        const next = path.join(dir, name)
+        if (statSync(next).isDirectory()) walk(next)
+        else if (/\.(html|js|json|txt|map)$/i.test(name) && readFileSync(next, 'utf8').includes(token)) {
+          leaked.push(path.relative(root, next))
+        }
+      }
+    }
+    const outDir = path.join(root, 'out')
+    if (existsSync(outDir)) walk(outDir)
+    if (leaked.length) {
+      throw new Error(`TINA_TOKEN leaked into static export: ${leaked.slice(0, 5).join(', ')}`)
+    }
+  }
 } finally {
   if (hidApi && existsSync(apiHidden)) renameSync(apiHidden, apiDir)
   if (hidAdmin && existsSync(adminHidden)) renameSync(adminHidden, adminDir)

@@ -1,11 +1,18 @@
 /**
- * Server entry points for the local editor.
- * Production `next build` inlines NODE_ENV and drops these imports, so the
- * generated GraphQL client is not part of the static export.
+ * Server entry points for visual editing.
+ * Local `next dev` loads these against the filesystem GraphQL server.
+ * A credentialed Cloud static build loads the same clients against Tina Cloud.
+ * Uncredentialed production builds replace this module with `devServer.prod.js`.
  */
 
+import {tinaVisualEditingEnabled} from './visualEnabled'
+
+function localTinaApi() {
+  return process.env.NODE_ENV === 'development' || process.env.TINA_PUBLIC_IS_LOCAL === 'true'
+}
+
 export async function devHomeElement({mosaicCatalog, fallbackTiles}) {
-  if (process.env.NODE_ENV !== 'development') return null
+  if (!tinaVisualEditingEnabled()) return null
   const {loadTinaPage} = await import('./loadPage')
   const {default: TinaHomeClient} = await import('../../components/tina/TinaHomeClient')
   const tina = await loadTinaPage('home')
@@ -22,7 +29,7 @@ export async function devHomeElement({mosaicCatalog, fallbackTiles}) {
 }
 
 export async function devBlogIndexElement({posts, indexDoc}) {
-  if (process.env.NODE_ENV !== 'development') return null
+  if (!tinaVisualEditingEnabled()) return null
   const {loadTinaPage} = await import('./loadPage')
   const {default: BlogIndexDev} = await import('../../components/tina/BlogIndexDev')
   const tina = (await loadTinaPage('blogIndex')) || null
@@ -30,7 +37,7 @@ export async function devBlogIndexElement({posts, indexDoc}) {
 }
 
 export async function devProjectIndexElement({projects, indexDoc}) {
-  if (process.env.NODE_ENV !== 'development') return null
+  if (!tinaVisualEditingEnabled()) return null
   const {loadTinaPage} = await import('./loadPage')
   const {default: ProjectIndexDev} = await import('../../components/tina/ProjectIndexDev')
   const tina = (await loadTinaPage('projectIndex')) || null
@@ -38,32 +45,39 @@ export async function devProjectIndexElement({projects, indexDoc}) {
 }
 
 export async function devGalleryElement(props) {
-  if (process.env.NODE_ENV !== 'development') return null
+  if (!tinaVisualEditingEnabled()) return null
   const {loadTinaPage} = await import('./loadPage')
+  const {loadAllTinaGalleryPayloads} = await import('./loadGalleryPayloads')
   const {default: GalleryPondDev} = await import('../../components/tina/GalleryPondDev')
   const tinaPage = (await loadTinaPage('galleryIndex')) || null
-  return <GalleryPondDev {...props} tinaPage={tinaPage} />
+  const tinaPayloads = localTinaApi() ? null : await loadAllTinaGalleryPayloads()
+  return <GalleryPondDev {...props} tinaPage={tinaPage} tinaPayloads={tinaPayloads} />
 }
 
 export async function devGalleryItemElement(props) {
-  if (process.env.NODE_ENV !== 'development') return null
+  if (!tinaVisualEditingEnabled()) return null
   const {loadTinaPage} = await import('./loadPage')
   const {loadTinaGalleryPayload} = await import('./loadGallery')
+  const {loadAllTinaGalleryPayloads} = await import('./loadGalleryPayloads')
   const {default: GalleryPondDev} = await import('../../components/tina/GalleryPondDev')
   const tinaPage = (await loadTinaPage('galleryIndex')) || null
   const slug = props.focusItemId
-  const tinaPayload = slug ? await loadTinaGalleryPayload(slug) : null
+  const tinaPayloads = localTinaApi()
+    ? slug
+      ? {[slug]: await loadTinaGalleryPayload(slug)}
+      : {}
+    : await loadAllTinaGalleryPayloads()
   return (
     <GalleryPondDev
       {...props}
       tinaPage={tinaPage}
-      tinaPayloads={tinaPayload && slug ? {[slug]: tinaPayload} : {}}
+      tinaPayloads={tinaPayloads}
     />
   )
 }
 
 export async function devAboutElement() {
-  if (process.env.NODE_ENV !== 'development') return null
+  if (!tinaVisualEditingEnabled()) return null
   const {loadTinaPage} = await import('./loadPage')
   const {default: TinaAboutClient} = await import('../../components/tina/TinaAboutClient')
   const tina = await loadTinaPage('about')
@@ -84,7 +98,7 @@ export async function devArticleElement({
   parentLink,
   children,
 }) {
-  if (process.env.NODE_ENV !== 'development') return null
+  if (!tinaVisualEditingEnabled()) return null
   const {loadTinaArticle} = await import('./loadArticle')
   const {default: TinaArticleClient} = await import('../../components/tina/TinaArticleClient')
   const tina = await loadTinaArticle(collection, slug)

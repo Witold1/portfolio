@@ -36,7 +36,7 @@ Visualizations are one YAML file per item in `content/gallery/items/`:
 
 - Light, dark, or system theme with responsive navigation
 - Open Graph titles in the form `… - Witold's Data Consulting`
-- **TinaCMS**: local editing at `/portfolio/admin/index.html` (`npm run dev`). With TinaCloud credentials in the Pages build, the same admin path is also published for signed-in Cloud editing.
+- **TinaCMS**: local editing at `/portfolio/admin/index.html` (`npm run dev`). With TinaCloud credentials in the Pages build, the same admin path is published for signed-in Cloud editing, including visual preview on the public pages. Cloud Media Manager can browse the published assets CDN; uploads stay on local Tina.
 - `/settings/` for local-only browser settings: show hidden content, toggle a debug panel, pick date calendar style
 - Static GitHub Pages deploy unchanged (`npm run build` → `output: 'export'`)
 

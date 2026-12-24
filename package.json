@@ -8,7 +8,7 @@
 
   "scripts": {
     "postinstall": "node scripts/patch-tina-datalayer.mjs",
-    "dev": "node scripts/patch-tina-datalayer.mjs && tinacms dev -c \"next dev\"",
+    "dev": "node scripts/patch-tina-datalayer.mjs && node scripts/clear-tina-admin.mjs && tinacms dev -c \"next dev\"",
     "build": "node scripts/build-static.mjs",
     "build:server": "next build",
     "build:tina": "node scripts/patch-tina-datalayer.mjs && tinacms build --local --skip-cloud-checks",

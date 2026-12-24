@@ -3,6 +3,10 @@ const webpack = require('webpack');
 const pkg = require('./package.json');
 
 const isStaticExport = process.env.STATIC_EXPORT === '1';
+const cloudVisualEditing = Boolean(
+  String(process.env.NEXT_PUBLIC_TINA_CLIENT_ID || '').trim() &&
+    String(process.env.TINA_TOKEN || '').trim(),
+);
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -47,7 +51,7 @@ const nextConfig = {
     ],
   },
   webpack: (config, {dev}) => {
-    if (!dev) {
+    if (!dev && !cloudVisualEditing) {
       const stub = path.resolve(__dirname, 'src/lib/tina/prodStub.js')
       const devServerProd = path.resolve(__dirname, 'src/lib/tina/devServer.prod.js')
       const devClientProd = path.resolve(__dirname, 'src/lib/tina/devClient.prod.js')

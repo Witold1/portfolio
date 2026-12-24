@@ -1,10 +1,17 @@
 import type {Media, MediaList, MediaListOptions, MediaStore, MediaUploadOptions} from 'tinacms'
+import {listCdnMedia} from './cdnCatalog'
 
 function mediaApi() {
   const origin = typeof window !== 'undefined' ? window.location.origin : ''
   const base =
     (typeof process !== 'undefined' && process.env.NEXT_PUBLIC_BASE_PATH) || '/portfolio'
   return `${origin}${base.replace(/\/$/, '')}/api/tina-media/`
+}
+
+function localMediaApiAvailable() {
+  if (typeof window === 'undefined') return false
+  const host = window.location.hostname
+  return host === 'localhost' || host === '127.0.0.1'
 }
 
 function qs(params: Record<string, string | number | boolean | undefined>) {
@@ -27,6 +34,12 @@ async function readError(res: Response) {
   return `Media API ${res.status}`
 }
 
+function cloudWriteBlocked() {
+  throw new Error(
+    'Cloud Media Manager can browse published files. Upload drafts from local Tina, then publish the assets repo.',
+  )
+}
+
 export class CdnMediaStore implements MediaStore {
   accept = 'image/*,video/*,.svg,.webp,.jpg,.jpeg,.png,.gif,.mp4,.webm'
   searchable = true
@@ -36,6 +49,7 @@ export class CdnMediaStore implements MediaStore {
   }
 
   async list(options: MediaListOptions = {}): Promise<MediaList> {
+    if (!localMediaApiAvailable()) return listCdnMedia(options)
     const res = await fetch(
       `${mediaApi()}${qs({
         directory: options.directory,
@@ -50,6 +64,7 @@ export class CdnMediaStore implements MediaStore {
   }
 
   async persist(files: MediaUploadOptions[]): Promise<Media[]> {
+    if (!localMediaApiAvailable()) cloudWriteBlocked()
     const saved: Media[] = []
     for (const item of files) {
       const filename = item.file?.name
@@ -73,6 +88,7 @@ export class CdnMediaStore implements MediaStore {
   }
 
   async delete(media: Media): Promise<void> {
+    if (!localMediaApiAvailable()) cloudWriteBlocked()
     const res = await fetch(
       `${mediaApi()}${qs({directory: media.directory, filename: media.filename})}`,
       {method: 'DELETE'},
