@@ -12,6 +12,7 @@
     "build": "node scripts/build-static.mjs",
     "build:server": "next build",
     "build:tina": "node scripts/patch-tina-datalayer.mjs && tinacms build --local --skip-cloud-checks",
+    "build:tina:cloud": "node scripts/patch-tina-datalayer.mjs && tinacms build",
     "start": "next start",
     "lint": "next lint"
   },

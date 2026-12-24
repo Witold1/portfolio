@@ -36,7 +36,7 @@ Visualizations are one YAML file per item in `content/gallery/items/`:
 
 - Light, dark, or system theme with responsive navigation
 - Open Graph titles in the form `… - Witold's Data Consulting`
-- **TinaCMS** (local): edit blog/project MDX at `/portfolio/admin/index.html` (`npm run dev` only; not on static Pages)
+- **TinaCMS**: local editing at `/portfolio/admin/index.html` (`npm run dev`). With TinaCloud credentials in the Pages build, the same admin path is also published for signed-in Cloud editing.
 - `/settings/` for local-only browser settings: show hidden content, toggle a debug panel, pick date calendar style
 - Static GitHub Pages deploy unchanged (`npm run build` → `output: 'export'`)
 
@@ -65,7 +65,7 @@ Media files are not stored in this repo. Set `mediaBaseUrl` in `content/config/g
 - `/projects/[...slug]` — Project write-up
 - `/gallery` — Visualization gallery
 - `/sitemap` — HTML sitemap
-- `/admin/index.html` — Tina dashboard (local `npm run dev` only; not on static Pages)
+- `/admin/index.html` — Tina dashboard (`npm run dev`, and on static Pages when TinaCloud credentials are present at build time)
 - `/settings/` — Local browser settings (not indexed)
 - Missing URLs → `src/app/not-found.js` → `out/404.html`
 

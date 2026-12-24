@@ -1,6 +1,8 @@
 /**
  * Static export for GitHub/GitLab Pages.
- * Reads content/ only. Tina stays on `npm run dev` and is not part of this build.
+ * Public pages still read content/ only.
+ * When TinaCloud credentials are present, build and ship `/admin`.
+ * Local media/gallery API routes stay out of the export.
  */
 import {existsSync, renameSync} from 'node:fs'
 import {spawn} from 'node:child_process'
@@ -28,15 +30,29 @@ function run(command, args, env = {}) {
   })
 }
 
+function cloudEnabled() {
+  return Boolean(
+    String(process.env.NEXT_PUBLIC_TINA_CLIENT_ID || '').trim() &&
+      String(process.env.TINA_TOKEN || '').trim(),
+  )
+}
+
 const hidApi = existsSync(apiDir)
 if (hidApi) renameSync(apiDir, apiHidden)
-const hidAdmin = existsSync(adminDir)
-if (hidAdmin) renameSync(adminDir, adminHidden)
+
+let hidAdmin = false
 
 try {
+  if (cloudEnabled()) {
+    await run('node', ['scripts/patch-tina-datalayer.mjs'])
+    await run('npx', ['tinacms', 'build'])
+  } else if (existsSync(adminDir)) {
+    renameSync(adminDir, adminHidden)
+    hidAdmin = true
+  }
+
   await run('npx', ['next', 'build'], {STATIC_EXPORT: '1'})
 } finally {
   if (hidApi && existsSync(apiHidden)) renameSync(apiHidden, apiDir)
   if (hidAdmin && existsSync(adminHidden)) renameSync(adminHidden, adminDir)
 }
-

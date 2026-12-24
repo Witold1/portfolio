@@ -20,7 +20,16 @@ jobs:
         run: npm install
 
       - name: Build and export
-        run: npm run build
+        run: |
+          if [ -z "$NEXT_PUBLIC_TINA_CLIENT_ID" ] || [ -z "$TINA_TOKEN" ]; then
+            echo "TinaCloud credentials are missing from GitHub Actions."
+            exit 1
+          fi
+          npm run build
+        env:
+          NEXT_PUBLIC_TINA_CLIENT_ID: ${{ vars.NEXT_PUBLIC_TINA_CLIENT_ID }}
+          NEXT_PUBLIC_TINA_BRANCH: ${{ github.ref_name }}
+          TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
 
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4

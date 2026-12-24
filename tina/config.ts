@@ -223,13 +223,20 @@ const articleFields = [
 ]
 
 /**
- * Local filesystem Tina (no TinaCloud).
- * Site still renders MDX via gray-matter + next-mdx-remote.
+ * Local Docker stays on the filesystem backend (`TINA_PUBLIC_IS_LOCAL=true`).
+ * Production uses TinaCloud when `NEXT_PUBLIC_TINA_CLIENT_ID` and `TINA_TOKEN`
+ * are present at build time. The site still renders MDX via gray-matter +
+ * next-mdx-remote.
  */
+const tinaBranch =
+  process.env.NEXT_PUBLIC_TINA_BRANCH || process.env.GITHUB_REF_NAME || 'master'
+const tinaClientId = process.env.NEXT_PUBLIC_TINA_CLIENT_ID || null
+const tinaToken = process.env.TINA_TOKEN || null
+
 export default defineConfig({
-  branch: 'master',
-  clientId: null,
-  token: null,
+  branch: tinaBranch,
+  clientId: tinaClientId,
+  token: tinaToken,
   build: {
     outputFolder: 'admin',
     publicFolder: 'public',
