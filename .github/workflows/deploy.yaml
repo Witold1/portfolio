@@ -31,6 +31,9 @@ jobs:
           NEXT_PUBLIC_TINA_BRANCH: ${{ github.ref_name }}
           TINA_TOKEN: ${{ secrets.TINA_TOKEN }}
 
+      - name: Keep Tina admin files publishable
+        run: rm -f out/admin/.gitignore
+
       - name: Deploy to GitHub Pages
         uses: peaceiris/actions-gh-pages@v4
         with:

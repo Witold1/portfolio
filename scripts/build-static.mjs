@@ -4,7 +4,7 @@
  * When TinaCloud credentials are present, build and ship `/admin`.
  * Local media/gallery API routes stay out of the export.
  */
-import {existsSync, renameSync} from 'node:fs'
+import {existsSync, renameSync, rmSync} from 'node:fs'
 import {spawn} from 'node:child_process'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
@@ -52,6 +52,12 @@ try {
   }
 
   await run('npx', ['next', 'build'], {STATIC_EXPORT: '1'})
+
+  // Tina writes public/admin/.gitignore for index.html and assets/.
+  // peaceiris/actions-gh-pages honors that file, so Pages would publish
+  // only admin/.gitignore and /admin would 404.
+  const exportedAdminIgnore = path.join(root, 'out', 'admin', '.gitignore')
+  if (existsSync(exportedAdminIgnore)) rmSync(exportedAdminIgnore)
 } finally {
   if (hidApi && existsSync(apiHidden)) renameSync(apiHidden, apiDir)
   if (hidAdmin && existsSync(adminHidden)) renameSync(adminHidden, adminDir)
