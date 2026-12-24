@@ -227,7 +227,7 @@ const articleFields = [
  * Site still renders MDX via gray-matter + next-mdx-remote.
  */
 export default defineConfig({
-  branch: 'main',
+  branch: 'master',
   clientId: null,
   token: null,
   build: {

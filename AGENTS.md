@@ -32,6 +32,7 @@ Production (`next build`, static export) renders those files only. It does not r
   `assets/originals/` (then optimize / CI for CDN). Image fields still
   store CDN-relative keys. The media API is local-dev only.
 - Do not commit secrets. TinaCloud `clientId` / `token` are optional (local mode).
+- Commit `tina/tina-lock.json`. TinaCloud indexes the schema from that file.
 - Generated: `tina/__generated__/` and `public/admin/` are produced by `tinacms`;
   treat them as build output unless the repo already tracks admin HTML.
 
